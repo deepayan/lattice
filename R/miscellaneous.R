@@ -442,6 +442,11 @@ larrows.default <-
 {
     if (missing(x0)) x0 <- x2
     if (missing(y0)) y0 <- y2
+    ## 'type' may be passed via '...' from xyplot() / panel.superpose()
+    plot.types <- c("p", "l", "o", "b", "c", "s", "S", "h", "H",
+                    "g", "r", "smooth", "spline", "a")
+    if (is.character(type) && (length(type) == 0L || all(type %in% plot.types)))
+        type <- "open"
     add.line <- trellis.par.get("add.line")
     ml <- max(length(x0), length(x1), length(y0), length(y1))
     x0 <- rep(x0, length.out = ml)
